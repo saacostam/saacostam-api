@@ -3,6 +3,7 @@ import express from "express";
 import expressWs from "express-ws";
 import { analyticsRouter } from "@/apps/analytics/presentation";
 import { bingoTrackerRouter } from "@/apps/bingo-tracker/shared/presentation";
+import { footballAgentRouter } from "@/apps/football-agent/shared/router";
 import { houseResourceManager } from "@/apps/hrm/presentation";
 import { monexoRouter } from "@/apps/monexo/shared/presentation";
 import { ticTacToeRouterFactory } from "@/apps/tic-tac-toe/shared/presentation";
@@ -23,6 +24,7 @@ const expressWsInstance = expressWs(app);
 
 app.use("/analytics", analyticsRouter);
 app.use("/bingo-tracker", bingoTrackerRouter);
+app.use("/football-agent", footballAgentRouter);
 app.use("/monexo", monexoRouter);
 app.use("/hrm", houseResourceManager);
 
