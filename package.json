@@ -17,7 +17,7 @@
   "scripts": {
     "build": "tsc && tsc-alias",
     "start": "node dist/server.js",
-    "dev": "nodemon --watch 'src/**/*.ts' --exec 'ts-node -r tsconfig-paths/register' src/server.ts",
+    "dev": "ENABLE_FBA=true nodemon --watch 'src/**/*.ts' --exec 'ts-node -r tsconfig-paths/register' src/server.ts",
     "test": "vitest",
     "prepare": "husky",
     "format": "biome format --write .",
@@ -53,10 +53,12 @@
     "vitest": "^4.0.18"
   },
   "dependencies": {
+    "@langchain/openai": "^1.9.0",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "express-ws": "^5.0.2",
     "jsonwebtoken": "^9.0.2",
+    "langchain": "^1.6.12",
     "luxon": "^3.7.1",
     "mongodb": "^7.2.0",
     "mongoose": "^8.18.1",
