@@ -1,11 +1,13 @@
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatOpenRouter } from "@langchain/openrouter";
 import { createAgent } from "langchain";
 import { CoreConfig } from "@/shared/config";
 import { footballTools } from "./tools";
 
-const model = new ChatOpenAI({
-	apiKey: CoreConfig.OPENAI_API_KEY,
-	model: "gpt-4o-mini",
+const FOOTBALL_AGENT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
+
+const model = new ChatOpenRouter({
+	apiKey: CoreConfig.OPENROUTER_API_KEY,
+	model: FOOTBALL_AGENT_MODEL,
 });
 
 export const footballAgent = createAgent({

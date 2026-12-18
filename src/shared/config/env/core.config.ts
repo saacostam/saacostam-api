@@ -21,6 +21,10 @@ if (!OPENAI_API_KEY) throw new Error("No OPENAI_API_KEY env variable found");
 
 const ENABLE_FBA = process.env.ENABLE_FBA?.toLowerCase() === "true";
 
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
+if (!OPENROUTER_API_KEY)
+	throw new Error("No OPENROUTER_API_KEY env variable found");
+
 export const CoreConfig = {
 	BINGO_TRACKER_JWT_SECRET,
 	HRM_MONGODB_URI,
@@ -28,5 +32,6 @@ export const CoreConfig = {
 	MONEXO_JWT_SECRET,
 	MONGODB_URI,
 	OPENAI_API_KEY,
+	OPENROUTER_API_KEY,
 	ENABLE_FBA,
 };

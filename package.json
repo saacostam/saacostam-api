@@ -53,7 +53,7 @@
     "vitest": "^4.0.18"
   },
   "dependencies": {
-    "@langchain/openai": "^1.9.0",
+    "@langchain/openrouter": "^0.4.30",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "express-ws": "^5.0.2",
