@@ -5,5 +5,6 @@ export function mockFootballClient() {
 	return {
 		getCountries: vi.fn(),
 		getLeagues: vi.fn(),
+		getTeams: vi.fn(),
 	} satisfies FootballClient;
 }

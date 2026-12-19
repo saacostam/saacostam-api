@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mockFootballClient } from "@/apps/football-agent/shared/clients/tests";
+import { mockFootballClient } from "@/apps/football-agent/shared/clients/test";
 import { GetAllLeaguesUseCase } from "./get-all-leagues-use-case";
 
 function getUseCase() {

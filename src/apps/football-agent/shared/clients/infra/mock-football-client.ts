@@ -3,6 +3,7 @@ import type {
 	League,
 	WithCountry,
 } from "@/apps/football-agent/features/league/domain";
+import type { Team } from "@/apps/football-agent/features/team/domain";
 import type {
 	FootballClient,
 	FootballClientPayload,
@@ -57,6 +58,29 @@ const leagues: WithCountry<League>[] = [
 	},
 ];
 
+const teams: Team[] = [
+	{
+		id: "451",
+		name: "Boca Juniors",
+		code: "BOC",
+	},
+	{
+		id: "127",
+		name: "Flamengo",
+		code: "FLA",
+	},
+	{
+		id: "85",
+		name: "Paris Saint Germain",
+		code: "PSG",
+	},
+	{
+		id: "541",
+		name: "Real Madrid",
+		code: "RMA",
+	},
+];
+
 export class MockFootballClient implements FootballClient {
 	async getCountries(): Promise<FootballClientPayload["getCountries"]["res"]> {
 		return {
@@ -75,6 +99,16 @@ export class MockFootballClient implements FootballClient {
 				total: 1,
 			},
 			response: leagues,
+		};
+	}
+
+	async getTeams(): Promise<FootballClientPayload["getTeams"]["res"]> {
+		return {
+			paging: {
+				current: 1,
+				total: 1,
+			},
+			response: teams,
 		};
 	}
 }

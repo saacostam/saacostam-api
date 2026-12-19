@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
 	getAllCountriesUseCase,
 	getAllLeaguesUseCase,
+	getAllTeamsUseCase,
 } from "@/apps/football-agent/shared/di";
 
 export const getAllCountriesTool = tool(
@@ -22,4 +23,14 @@ export const getAllLeaguesTool = tool(async () => getAllLeaguesUseCase.run(), {
 	schema: z.object({}),
 });
 
-export const footballTools = [getAllCountriesTool, getAllLeaguesTool];
+export const getAllTeamsTool = tool(async () => getAllTeamsUseCase.run(), {
+	name: "get_all_teams",
+	description: "Get all available teams, including their IDs, names and codes.",
+	schema: z.object({}),
+});
+
+export const footballTools = [
+	getAllCountriesTool,
+	getAllLeaguesTool,
+	getAllTeamsTool,
+];

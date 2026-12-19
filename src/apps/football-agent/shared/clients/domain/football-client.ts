@@ -3,10 +3,12 @@ import type {
 	League,
 	WithCountry,
 } from "@/apps/football-agent/features/league/domain";
+import type { Team } from "@/apps/football-agent/features/team/domain";
 
 export interface FootballClient {
 	getCountries(): Promise<FootballClientPayload["getCountries"]["res"]>;
 	getLeagues(): Promise<FootballClientPayload["getLeagues"]["res"]>;
+	getTeams(): Promise<FootballClientPayload["getTeams"]["res"]>;
 }
 
 export interface FootballClientPayload {
@@ -20,6 +22,12 @@ export interface FootballClientPayload {
 		res: {
 			paging: FootballClientPayloadPaging;
 			response: WithCountry<League>[];
+		};
+	};
+	getTeams: {
+		res: {
+			paging: FootballClientPayloadPaging;
+			response: Team[];
 		};
 	};
 }
