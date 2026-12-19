@@ -1,11 +1,10 @@
 import { type Request, Router } from "express";
 import { HumanMessage, type ReactAgent } from "langchain";
 import { z } from "zod";
+import { withAuth } from "@/apps/football-agent/shared/di";
 import { CoreConfig } from "@/shared/config";
 import { BaseDomainError, DomainErrorType } from "@/shared/errors/domain";
 import { footballAgent } from "./agent";
-
-export const agentRouter = Router();
 
 const agentRequestSchema = z.object({
 	message: z.string().trim().min(1),
@@ -32,11 +31,16 @@ export async function handleAgentMessage(
 	});
 }
 
-agentRouter.post("/", async (req, res) => {
-	const response = await handleAgentMessage(
-		req,
-		footballAgent,
-		CoreConfig.ENABLE_FBA,
-	);
-	res.status(200).json(response);
-});
+export const agentRouter = Router();
+
+agentRouter.post(
+	"/",
+	withAuth(async (req, res) => {
+		const response = await handleAgentMessage(
+			req,
+			footballAgent,
+			CoreConfig.ENABLE_FBA,
+		);
+		res.status(200).json(response);
+	}),
+);

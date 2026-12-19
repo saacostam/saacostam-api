@@ -1,9 +1,9 @@
-import type { Request } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { HumanMessage, type ReactAgent } from "langchain";
 import { describe, expect, it, vi } from "vitest";
 import { ZodError } from "zod";
 import { DomainErrorType } from "@/shared/errors/domain";
-import { handleAgentMessage } from "./router";
+import { agentRouter, handleAgentMessage } from "./router";
 
 function getAgent() {
 	const response = { messages: [] };
@@ -62,5 +62,27 @@ describe("handleAgentMessage", () => {
 			type: DomainErrorType.NOT_FOUND,
 		});
 		expect(invoke).not.toHaveBeenCalled();
+	});
+});
+
+describe("agent route authentication", () => {
+	it("rejects requests without a bearer token", () => {
+		const route = agentRouter.stack.find(
+			(layer) => layer.route?.path === "/",
+		)?.route;
+		const handler = route?.stack[0]?.handle;
+
+		if (typeof handler !== "function") {
+			throw new Error("Agent route handler not found");
+		}
+
+		const next = vi.fn() as NextFunction;
+		const response = { json: vi.fn(), status: vi.fn() } as unknown as Response;
+
+		handler({ headers: {} } as Request, response, next);
+
+		expect(next).toHaveBeenCalledWith(
+			expect.objectContaining({ type: DomainErrorType.UNAUTHORIZED }),
+		);
 	});
 });
