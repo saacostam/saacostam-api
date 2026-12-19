@@ -1,11 +1,11 @@
 import { BaseDomainError, DomainErrorType } from "@/shared/errors/domain";
 
 export class UsernameAlreadyInUseError extends BaseDomainError {
-	constructor() {
+	constructor(ctx: string) {
 		super(
 			{
 				type: DomainErrorType.CONFLICT,
-				message: "[user] Username already in use",
+				message: `[${ctx}] Username already in use`,
 				userMessage: "Username already in use",
 			},
 			[
