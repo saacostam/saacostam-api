@@ -4,6 +4,10 @@ const BINGO_TRACKER_JWT_SECRET = process.env.BINGO_TRACKER_JWT_SECRET;
 if (!BINGO_TRACKER_JWT_SECRET)
 	throw new Error("No BINGO_TRACKER_JWT_SECRET env variable found");
 
+const FOOTBALL_AGENT_JWT_SECRET = process.env.FOOTBALL_AGENT_JWT_SECRET;
+if (!FOOTBALL_AGENT_JWT_SECRET)
+	throw new Error("No FOOTBALL_AGENT_JWT_SECRET env variable found");
+
 const HRM_MONGODB_URI = process.env.HRM_MONGODB_URI;
 const HRM_JWT_SECRET = process.env.HRM_JWT_SECRET;
 if (!HRM_MONGODB_URI) throw new Error("No HRM_MONGODB_URI env variable found");
@@ -27,6 +31,7 @@ if (!OPENROUTER_API_KEY)
 
 export const CoreConfig = {
 	BINGO_TRACKER_JWT_SECRET,
+	FOOTBALL_AGENT_JWT_SECRET,
 	HRM_MONGODB_URI,
 	HRM_JWT_SECRET,
 	MONEXO_JWT_SECRET,
