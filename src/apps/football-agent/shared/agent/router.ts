@@ -1,18 +1,19 @@
-import { type Request, Router } from "express";
+import { Router } from "express";
 import { HumanMessage, type ReactAgent } from "langchain";
 import { z } from "zod";
+import type { AuthenticatedRequest } from "@/apps/football-agent/features/auth/presentation";
 import { withAuth } from "@/apps/football-agent/shared/di";
 import { CoreConfig } from "@/shared/config";
 import { BaseDomainError, DomainErrorType } from "@/shared/errors/domain";
-import { footballAgent } from "./agent";
+import { createFootballAgent } from "./agent";
 
 const agentRequestSchema = z.object({
 	message: z.string().trim().min(1),
 });
 
 export async function handleAgentMessage(
-	request: Request,
-	agent: ReactAgent,
+	request: AuthenticatedRequest,
+	createAgent: (userId: string) => ReactAgent,
 	isEnabled: boolean,
 ) {
 	if (!isEnabled) {
@@ -25,6 +26,7 @@ export async function handleAgentMessage(
 	}
 
 	const payload = agentRequestSchema.parse(request.body);
+	const agent = createAgent(request.user.userId);
 
 	return agent.invoke({
 		messages: [new HumanMessage(payload.message)],
@@ -38,7 +40,7 @@ agentRouter.post(
 	withAuth(async (req, res) => {
 		const response = await handleAgentMessage(
 			req,
-			footballAgent,
+			createFootballAgent,
 			CoreConfig.ENABLE_FBA,
 		);
 		res.status(200).json(response);
