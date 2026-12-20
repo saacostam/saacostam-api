@@ -1,3 +1,4 @@
+export * from "./date-adapter";
 export * from "./http-adapter";
 export * from "./id-generator";
 export * from "./password-hasher";
