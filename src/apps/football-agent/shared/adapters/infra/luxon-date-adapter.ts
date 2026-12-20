@@ -1,8 +1,16 @@
-import { DateTime } from "luxon";
+import { DateTime, IANAZone } from "luxon";
 import type { DateAdapter } from "@/apps/football-agent/shared/adapters/domain";
 import { BaseDomainError, DomainErrorType } from "@/shared/errors/domain";
 
 export class LuxonDateAdapter implements DateAdapter {
+	isValidTimezone(timezone: string): boolean {
+		if (timezone.startsWith("+") || timezone.startsWith("-")) {
+			return false;
+		}
+
+		return IANAZone.isValidZone(timezone);
+	}
+
 	toISOString(timestamp: number, timezone = "utc"): string {
 		const formatted = DateTime.fromMillis(timestamp, { zone: timezone }).toISO({
 			suppressMilliseconds: true,

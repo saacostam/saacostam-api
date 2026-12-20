@@ -16,6 +16,13 @@ describe("LuxonDateAdapter", () => {
 		);
 	});
 
+	it("validates IANA timezone names", () => {
+		expect(adapter.isValidTimezone("America/Bogota")).toBe(true);
+		expect(adapter.isValidTimezone("UTC")).toBe(true);
+		expect(adapter.isValidTimezone("Invalid/Timezone")).toBe(false);
+		expect(adapter.isValidTimezone("-05:00")).toBe(false);
+	});
+
 	it("throws a server domain error for an invalid date or timezone", () => {
 		let error: unknown;
 

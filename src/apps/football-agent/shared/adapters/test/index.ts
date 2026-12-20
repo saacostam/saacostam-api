@@ -10,6 +10,7 @@ import type {
 export function mockDateAdapter() {
 	return {
 		toISOString: vi.fn(),
+		isValidTimezone: vi.fn(),
 	} satisfies DateAdapter;
 }
 
