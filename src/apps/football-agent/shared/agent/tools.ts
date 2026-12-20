@@ -4,10 +4,12 @@ import {
 	getAllCountriesUseCase,
 	getAllLeaguesUseCase,
 	getTeamFixturesUseCase,
+	getUserTimezoneUseCase,
 	searchTeamsUseCase,
+	setUserTimezoneUseCase,
 } from "@/apps/football-agent/shared/di";
 
-export function createFootballTools(_userId: string) {
+export function createFootballTools(userId: string) {
 	const getAllCountriesTool = tool(async () => getAllCountriesUseCase.run(), {
 		name: "get_all_countries",
 		description:
@@ -47,10 +49,34 @@ export function createFootballTools(_userId: string) {
 		},
 	);
 
+	const getUserTimezoneTool = tool(
+		async () => getUserTimezoneUseCase.run({ userId }),
+		{
+			name: "get_user_timezone",
+			description:
+				"Get the authenticated user's preferred IANA timezone. Returns null when no timezone has been configured.",
+			schema: z.object({}),
+		},
+	);
+
+	const setUserTimezoneTool = tool(
+		async ({ timezone }) => setUserTimezoneUseCase.run({ userId, timezone }),
+		{
+			name: "set_user_timezone",
+			description:
+				"Set the authenticated user's preferred timezone using an IANA timezone name such as America/Bogota. Confirm the timezone with the user when proposing it from context.",
+			schema: z.object({
+				timezone: z.string().trim().min(1),
+			}),
+		},
+	);
+
 	return [
 		getAllCountriesTool,
 		getAllLeaguesTool,
 		searchTeamsTool,
 		getTeamFixturesTool,
+		getUserTimezoneTool,
+		setUserTimezoneTool,
 	];
 }

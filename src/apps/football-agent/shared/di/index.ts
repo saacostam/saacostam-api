@@ -9,6 +9,11 @@ import { GetAllLeaguesUseCase } from "@/apps/football-agent/features/league/app"
 import { SearchTeamsUseCase } from "@/apps/football-agent/features/team/app";
 import { MongoUserRepository } from "@/apps/football-agent/features/user/infra";
 import {
+	GetUserTimezoneUseCase,
+	SetUserTimezoneUseCase,
+} from "@/apps/football-agent/features/user-settings/app";
+import { MongoUserSettingsRepository } from "@/apps/football-agent/features/user-settings/infra";
+import {
 	BcryptPasswordHasher,
 	JwtTokenAdapter,
 	LuxonDateAdapter,
@@ -22,6 +27,7 @@ const dateAdapter = new LuxonDateAdapter();
 const footballClient = new MockFootballClient();
 
 const userRepository = new MongoUserRepository(footballAgentDb);
+const userSettingsRepository = new MongoUserSettingsRepository(footballAgentDb);
 
 const passwordHasher = new BcryptPasswordHasher();
 const idGenerator = new UuidIdGenerator();
@@ -39,6 +45,15 @@ export const searchTeamsUseCase = new SearchTeamsUseCase(footballClient);
 
 export const getTeamFixturesUseCase = new GetTeamFixturesUseCase(
 	footballClient,
+	dateAdapter,
+);
+
+export const getUserTimezoneUseCase = new GetUserTimezoneUseCase(
+	userSettingsRepository,
+);
+
+export const setUserTimezoneUseCase = new SetUserTimezoneUseCase(
+	userSettingsRepository,
 	dateAdapter,
 );
 
