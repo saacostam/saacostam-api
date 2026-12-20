@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
 	getAllCountriesUseCase,
 	getAllLeaguesUseCase,
+	getTeamFixturesUseCase,
 	searchTeamsUseCase,
 } from "@/apps/football-agent/shared/di";
 
@@ -35,8 +36,22 @@ export const searchTeamsTool = tool(
 	},
 );
 
+export const getTeamFixturesTool = tool(
+	async ({ teamId, limit }) => getTeamFixturesUseCase.run({ teamId, limit }),
+	{
+		name: "get_team_fixtures",
+		description:
+			"Get recent results and upcoming fixtures for a football team by team ID. Resolve the team name with search_teams first. Returns up to five recent and five upcoming fixtures by default.",
+		schema: z.object({
+			teamId: z.string().trim().min(1),
+			limit: z.number().int().positive().optional(),
+		}),
+	},
+);
+
 export const footballTools = [
 	getAllCountriesTool,
 	getAllLeaguesTool,
 	searchTeamsTool,
+	getTeamFixturesTool,
 ];

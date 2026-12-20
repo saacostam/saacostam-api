@@ -1,10 +1,17 @@
 import { vi } from "vitest";
 import type {
+	DateAdapter,
 	HttpAdapter,
 	IdGenerator,
 	PasswordHasher,
 	TokenAdapter,
 } from "@/apps/football-agent/shared/adapters/domain";
+
+export function mockDateAdapter() {
+	return {
+		toISOString: vi.fn(),
+	} satisfies DateAdapter;
+}
 
 export function mockHttpAdapter() {
 	return {

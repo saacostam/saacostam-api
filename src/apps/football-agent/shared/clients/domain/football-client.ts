@@ -1,4 +1,5 @@
 import type { Country } from "@/apps/football-agent/features/country/domain";
+import type { Fixture } from "@/apps/football-agent/features/fixture/domain";
 import type {
 	League,
 	WithCountry,
@@ -11,6 +12,14 @@ export interface FootballClient {
 	getTeams(input: {
 		search: string;
 	}): Promise<FootballClientPayload["getTeams"]["res"]>;
+	getRecentTeamFixtures(input: {
+		teamId: string;
+		limit: number;
+	}): Promise<FootballClientPayload["getRecentTeamFixtures"]["res"]>;
+	getUpcomingTeamFixtures(input: {
+		teamId: string;
+		limit: number;
+	}): Promise<FootballClientPayload["getUpcomingTeamFixtures"]["res"]>;
 }
 
 export interface FootballClientPayload {
@@ -30,6 +39,18 @@ export interface FootballClientPayload {
 		res: {
 			paging: FootballClientPayloadPaging;
 			response: Team[];
+		};
+	};
+	getRecentTeamFixtures: {
+		res: {
+			paging: FootballClientPayloadPaging;
+			response: Fixture[];
+		};
+	};
+	getUpcomingTeamFixtures: {
+		res: {
+			paging: FootballClientPayloadPaging;
+			response: Fixture[];
 		};
 	};
 }

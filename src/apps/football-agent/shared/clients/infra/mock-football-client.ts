@@ -1,4 +1,5 @@
 import type { Country } from "@/apps/football-agent/features/country/domain";
+import type { Fixture } from "@/apps/football-agent/features/fixture/domain";
 import type {
 	League,
 	WithCountry,
@@ -81,6 +82,59 @@ const teams: Team[] = [
 	},
 ];
 
+const teamLeagueIds = new Map([
+	["451", "128"],
+	["127", "71"],
+	["85", "61"],
+	["541", "140"],
+]);
+
+function getKickoffTimestamp(daysFromNow: number): number {
+	const now = new Date();
+
+	return Date.UTC(
+		now.getUTCFullYear(),
+		now.getUTCMonth(),
+		now.getUTCDate() + daysFromNow,
+		18,
+	);
+}
+
+function buildTeamFixtures({
+	teamId,
+	limit,
+	direction,
+}: {
+	teamId: string;
+	limit: number;
+	direction: "recent" | "upcoming";
+}): Fixture[] {
+	const team = teams.find((candidate) => candidate.id === teamId);
+	const leagueId = teamLeagueIds.get(teamId);
+
+	if (team === undefined || leagueId === undefined) {
+		return [];
+	}
+
+	const opponents = teams.filter((candidate) => candidate.id !== teamId);
+	const isUpcoming = direction === "upcoming";
+
+	return Array.from({ length: limit }, (_, index): Fixture => {
+		const opponent = opponents[index % opponents.length] ?? team;
+		const isHome = index % 2 === 0;
+
+		return {
+			id: `mock-${teamId}-${direction}-${index + 1}`,
+			leagueId,
+			kickoffAt: getKickoffTimestamp(isUpcoming ? index + 1 : -(index + 1)),
+			status: isUpcoming ? "scheduled" : "finished",
+			homeTeamId: isHome ? team.id : opponent.id,
+			awayTeamId: isHome ? opponent.id : team.id,
+			score: isUpcoming ? null : { home: (index + 1) % 4, away: index % 3 },
+		};
+	});
+}
+
 export class MockFootballClient implements FootballClient {
 	async getCountries(): Promise<FootballClientPayload["getCountries"]["res"]> {
 		return {
@@ -119,6 +173,32 @@ export class MockFootballClient implements FootballClient {
 					value.toLowerCase().includes(normalizedSearch),
 				),
 			),
+		};
+	}
+
+	async getRecentTeamFixtures(input: {
+		teamId: string;
+		limit: number;
+	}): Promise<FootballClientPayload["getRecentTeamFixtures"]["res"]> {
+		return {
+			paging: {
+				current: 1,
+				total: 1,
+			},
+			response: buildTeamFixtures({ ...input, direction: "recent" }),
+		};
+	}
+
+	async getUpcomingTeamFixtures(input: {
+		teamId: string;
+		limit: number;
+	}): Promise<FootballClientPayload["getUpcomingTeamFixtures"]["res"]> {
+		return {
+			paging: {
+				current: 1,
+				total: 1,
+			},
+			response: buildTeamFixtures({ ...input, direction: "upcoming" }),
 		};
 	}
 }

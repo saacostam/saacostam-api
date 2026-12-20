@@ -4,16 +4,20 @@ import {
 } from "@/apps/football-agent/features/auth/app";
 import { createWithAuth } from "@/apps/football-agent/features/auth/presentation/with-auth";
 import { GetAllCountriesUseCase } from "@/apps/football-agent/features/country/app";
+import { GetTeamFixturesUseCase } from "@/apps/football-agent/features/fixture/app";
 import { GetAllLeaguesUseCase } from "@/apps/football-agent/features/league/app";
 import { SearchTeamsUseCase } from "@/apps/football-agent/features/team/app";
 import { MongoUserRepository } from "@/apps/football-agent/features/user/infra";
 import {
 	BcryptPasswordHasher,
 	JwtTokenAdapter,
+	LuxonDateAdapter,
 	UuidIdGenerator,
 } from "@/apps/football-agent/shared/adapters/infra";
 import { MockFootballClient } from "@/apps/football-agent/shared/clients/infra";
 import { footballAgentDb } from "@/apps/football-agent/shared/mongo";
+
+const dateAdapter = new LuxonDateAdapter();
 
 const footballClient = new MockFootballClient();
 
@@ -32,6 +36,11 @@ export const getAllCountriesUseCase = new GetAllCountriesUseCase(
 export const getAllLeaguesUseCase = new GetAllLeaguesUseCase(footballClient);
 
 export const searchTeamsUseCase = new SearchTeamsUseCase(footballClient);
+
+export const getTeamFixturesUseCase = new GetTeamFixturesUseCase(
+	footballClient,
+	dateAdapter,
+);
 
 export const signUpUseCase = new SignUpUseCase(
 	userRepository,

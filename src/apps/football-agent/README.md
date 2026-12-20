@@ -53,6 +53,7 @@ Existing:
 - `get_all_countries`
 - `get_all_leagues`
 - `search_teams`
+- `get_team_fixtures` — retrieves recent results and upcoming fixtures for one team by ID, defaulting to five of each and accepting an optional limit.
 
 Planned:
 
@@ -60,13 +61,13 @@ Planned:
 - `update_favorite_teams`
 - `get_user_timezone`
 - `set_user_timezone`
-- `get_team_fixtures` — supports recent results, upcoming fixtures, limit, and timezone for one team.
 - `get_favorite_teams_overview` — batch query with partial-failure handling.
 - `get_fixture_details` — on-demand scorers and/or lineups for a specific fixture.
 
 ## Agent Behavior
 
 - Resolve team names with `search_teams` and confirm ambiguous matches.
+- Use `get_team_fixtures` for recent results and upcoming fixtures for a resolved team.
 - Use the batch overview tool for questions about the user's favorite teams.
 - Fetch scorers and lineups only when the user asks about a specific match.
 - Ask for the user's timezone if none is stored.
@@ -89,8 +90,8 @@ Each commit should include its tests and update the corresponding README items.
 
 - [ ] Add favorite-team persistence and tools.
 - [ ] Add user timezone persistence and tools.
-- [ ] Extend the football client for team fixtures, fixture events, and lineups, including timezone support.
-- [ ] Add single-team fixture retrieval with 5-result and 5-upcoming defaults.
+- [ ] Extend the football client for fixture events, lineups, and timezone support.
+- [x] Add single-team fixture retrieval with 5-result and 5-upcoming defaults.
 - [ ] Add the batch favorites overview with partial-failure handling.
 - [ ] Add on-demand fixture detail retrieval for scorers and lineups.
 - [ ] Update the agent system prompt with team resolution, confirmation, on-demand details, timezone, batch, and partial-failure behavior.
