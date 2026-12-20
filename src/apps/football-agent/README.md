@@ -33,6 +33,13 @@ Other football data capabilities (standings, head-to-head, live scores, team/pla
 - If no timezone is stored, the agent should ask the user.
 - Fixture queries should use the stored timezone so kickoff times are returned in the user's local time.
 
+### User Context Boundaries
+
+- Timezone and favorite teams are separate domain and application concerns; they share only the authenticated `userId`.
+- Use separate use cases, tools, and repository ports instead of a combined `UserContext` service.
+- Persistence may live behind one lightweight database adapter, but the features should not read or mutate each other's data.
+- Fixture formatting depends only on the timezone read port/use case, not favorite-team data.
+
 ### Results and Upcoming Fixtures
 
 - Default to 5 recent results and 5 upcoming fixtures per team.
