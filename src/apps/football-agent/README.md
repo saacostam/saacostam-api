@@ -113,8 +113,9 @@ Each commit should include its tests and update the corresponding README items.
 ## Upcoming Tasks
 
 - [ ] Add favorite-team persistence and tools.
-- [ ] Add user timezone persistence and tools.
-- [ ] Add per-request agent creation with trusted authenticated user context.
+- [x] Add user settings domain model, persistence, and timezone use cases.
+- [ ] Add user timezone agent tools.
+- [x] Add per-request agent creation with trusted authenticated user context.
 - [ ] Add an agent tool error boundary that sanitizes domain and internal errors before they reach the model.
 - [ ] Extend the football client for fixture events and lineups.
 - [x] Add single-team fixture retrieval with 5-result and 5-upcoming defaults.
