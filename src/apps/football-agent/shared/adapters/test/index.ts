@@ -3,6 +3,7 @@ import type {
 	DateAdapter,
 	HttpAdapter,
 	IdGenerator,
+	Logger,
 	PasswordHasher,
 	TokenAdapter,
 } from "@/apps/football-agent/shared/adapters/domain";
@@ -29,6 +30,12 @@ export function mockIdGenerator() {
 	return {
 		gen: vi.fn(),
 	} satisfies IdGenerator;
+}
+
+export function mockLogger() {
+	return {
+		error: vi.fn(),
+	} satisfies Logger;
 }
 
 export function mockPasswordHasher() {
