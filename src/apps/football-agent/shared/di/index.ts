@@ -9,22 +9,13 @@ import { SearchTeamsUseCase } from "@/apps/football-agent/features/team/app";
 import { MongoUserRepository } from "@/apps/football-agent/features/user/infra";
 import {
 	BcryptPasswordHasher,
-	FetchHttpAdapter,
 	JwtTokenAdapter,
 	UuidIdGenerator,
 } from "@/apps/football-agent/shared/adapters/infra";
-import { ApiFootballClient } from "@/apps/football-agent/shared/clients/infra";
+import { MockFootballClient } from "@/apps/football-agent/shared/clients/infra";
 import { footballAgentDb } from "@/apps/football-agent/shared/mongo";
-import { CoreConfig } from "@/shared/config";
 
-const footballHttpAdapter = new FetchHttpAdapter({
-	baseUrl: "https://v3.football.api-sports.io",
-	headers: {
-		"x-apisports-key": CoreConfig.API_FOOTBALL_KEY,
-	},
-});
-
-const footballClient = new ApiFootballClient(footballHttpAdapter);
+const footballClient = new MockFootballClient();
 
 const userRepository = new MongoUserRepository(footballAgentDb);
 
