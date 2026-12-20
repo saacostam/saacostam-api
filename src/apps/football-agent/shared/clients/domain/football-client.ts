@@ -8,7 +8,9 @@ import type { Team } from "@/apps/football-agent/features/team/domain";
 export interface FootballClient {
 	getCountries(): Promise<FootballClientPayload["getCountries"]["res"]>;
 	getLeagues(): Promise<FootballClientPayload["getLeagues"]["res"]>;
-	getTeams(): Promise<FootballClientPayload["getTeams"]["res"]>;
+	getTeams(input: {
+		search: string;
+	}): Promise<FootballClientPayload["getTeams"]["res"]>;
 }
 
 export interface FootballClientPayload {

@@ -1,1 +1,1 @@
-export * from "./get-all-teams-use-case";
+export * from "./search-teams-use-case";

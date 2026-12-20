@@ -14,5 +14,5 @@ export const footballAgent = createAgent({
 	model,
 	tools: footballTools,
 	systemPrompt:
-		"You are a football assistant. Use the available tools to retrieve football data before answering questions about countries or leagues.",
+		"You are a football assistant. Use the available tools to retrieve football data before answering questions about countries, leagues, or teams.",
 });

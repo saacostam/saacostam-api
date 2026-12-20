@@ -5,17 +5,26 @@ import {
 import { createWithAuth } from "@/apps/football-agent/features/auth/presentation/with-auth";
 import { GetAllCountriesUseCase } from "@/apps/football-agent/features/country/app";
 import { GetAllLeaguesUseCase } from "@/apps/football-agent/features/league/app";
-import { GetAllTeamsUseCase } from "@/apps/football-agent/features/team/app";
+import { SearchTeamsUseCase } from "@/apps/football-agent/features/team/app";
 import { MongoUserRepository } from "@/apps/football-agent/features/user/infra";
 import {
 	BcryptPasswordHasher,
+	FetchHttpAdapter,
 	JwtTokenAdapter,
 	UuidIdGenerator,
 } from "@/apps/football-agent/shared/adapters/infra";
-import { MockFootballClient } from "@/apps/football-agent/shared/clients/infra";
+import { ApiFootballClient } from "@/apps/football-agent/shared/clients/infra";
 import { footballAgentDb } from "@/apps/football-agent/shared/mongo";
+import { CoreConfig } from "@/shared/config";
 
-const mockFootballClient = new MockFootballClient();
+const footballHttpAdapter = new FetchHttpAdapter({
+	baseUrl: "https://v3.football.api-sports.io",
+	headers: {
+		"x-apisports-key": CoreConfig.API_FOOTBALL_KEY,
+	},
+});
+
+const footballClient = new ApiFootballClient(footballHttpAdapter);
 
 const userRepository = new MongoUserRepository(footballAgentDb);
 
@@ -26,14 +35,12 @@ const tokenAdapter = new JwtTokenAdapter();
 export const withAuth = createWithAuth(tokenAdapter);
 
 export const getAllCountriesUseCase = new GetAllCountriesUseCase(
-	mockFootballClient,
+	footballClient,
 );
 
-export const getAllLeaguesUseCase = new GetAllLeaguesUseCase(
-	mockFootballClient,
-);
+export const getAllLeaguesUseCase = new GetAllLeaguesUseCase(footballClient);
 
-export const getAllTeamsUseCase = new GetAllTeamsUseCase(mockFootballClient);
+export const searchTeamsUseCase = new SearchTeamsUseCase(footballClient);
 
 export const signUpUseCase = new SignUpUseCase(
 	userRepository,

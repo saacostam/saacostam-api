@@ -102,13 +102,23 @@ export class MockFootballClient implements FootballClient {
 		};
 	}
 
-	async getTeams(): Promise<FootballClientPayload["getTeams"]["res"]> {
+	async getTeams({
+		search,
+	}: {
+		search: string;
+	}): Promise<FootballClientPayload["getTeams"]["res"]> {
+		const normalizedSearch = search.trim().toLowerCase();
+
 		return {
 			paging: {
 				current: 1,
 				total: 1,
 			},
-			response: teams,
+			response: teams.filter((team) =>
+				[team.name, team.code ?? ""].some((value) =>
+					value.toLowerCase().includes(normalizedSearch),
+				),
+			),
 		};
 	}
 }
