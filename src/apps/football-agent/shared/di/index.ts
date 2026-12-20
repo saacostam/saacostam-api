@@ -15,6 +15,7 @@ import {
 import { MongoUserSettingsRepository } from "@/apps/football-agent/features/user-settings/infra";
 import {
 	BcryptPasswordHasher,
+	ConsoleLogger,
 	JwtTokenAdapter,
 	LuxonDateAdapter,
 	UuidIdGenerator,
@@ -23,6 +24,7 @@ import { MockFootballClient } from "@/apps/football-agent/shared/clients/infra";
 import { footballAgentDb } from "@/apps/football-agent/shared/mongo";
 
 const dateAdapter = new LuxonDateAdapter();
+export const logger = new ConsoleLogger();
 
 const footballClient = new MockFootballClient();
 
