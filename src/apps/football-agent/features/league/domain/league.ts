@@ -6,5 +6,5 @@ export interface League {
 }
 
 export type WithCountry<T> = T & {
-	country: Country;
+	country: Country | null;
 };

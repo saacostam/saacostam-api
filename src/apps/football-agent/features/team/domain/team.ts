@@ -1,5 +1,5 @@
 export interface Team {
 	id: string;
 	name: string;
-	code: string;
+	code: string | null;
 }
