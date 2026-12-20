@@ -1,9 +1,21 @@
 import { vi } from "vitest";
 import type {
+	HttpAdapter,
 	IdGenerator,
 	PasswordHasher,
 	TokenAdapter,
 } from "@/apps/football-agent/shared/adapters/domain";
+
+export function mockHttpAdapter() {
+	return {
+		get: vi.fn(),
+		post: vi.fn(),
+		put: vi.fn(),
+		patch: vi.fn(),
+		delete: vi.fn(),
+		parseBody: vi.fn(),
+	} satisfies HttpAdapter;
+}
 
 export function mockIdGenerator() {
 	return {
